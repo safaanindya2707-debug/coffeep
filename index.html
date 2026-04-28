@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safa Coffeeshop | Seni Menyeduh Kemurnian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..900;1,6..96,400..900&family=Plus+Jakarta+Sans:wght@300;400;600&display=swap" rel="stylesheet">
+    <script>
+        // Konfigurasi tema Tailwind untuk estetika Safa
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Bodoni Moda', 'serif'],
+                    },
+                    colors: {
+                        safa: {
+                            gold: '#D4AF37',
+                            dark: '#080808',
+                            clay: '#1C1C1C',
+                            cream: '#F5F5F0'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kontainer Video Latar Belakang */
+        .video-container video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+        /* Tipografi Besar */
+        .hero-title {
+            line-height: 0.8;
+            letter-spacing: -0.05em;
+        }
+        /* Animasi Reveal Menu */
+        .menu-reveal {
+            transition: transform 1.5s cubic-bezier(0.19, 1, 0.22, 1);
+        }
+        .menu-card:hover .menu-reveal {
+            transform: scale(1.08);
+        }
+        /* Efek Stroke Teks */
+        .text-stroke {
+            -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+            color: transparent;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        .animate-fade-in { animation: fadeIn 1.5s forwards; }
+        .animate-slide-in { animation: slideIn 1s forwards; }
+    </style>
+</head>
+<body class="bg-safa-dark text-safa-cream font-sans overflow-x-hidden">
+
+    <!-- Navigasi Utama -->
+    <nav class="fixed w-full z-50 px-6 py-10 flex justify-between items-center transition-all duration-700" id="navbar">
+        <div class="mix-blend-difference">
+            <span class="font-serif text-3xl font-bold tracking-tighter uppercase italic text-white">Safa.</span>
+        </div>
+        <div class="hidden md:flex gap-12 text-[10px] uppercase tracking-[0.4em] font-light mix-blend-difference">
+            <a href="#menu" class="hover:text-safa-gold transition">Koleksi Menu</a>
+            <a href="#ai-experience" class="hover:text-safa-gold transition">Barista AI</a>
+            <a href="#story" class="hover:text-safa-gold transition">Filosofi</a>
+        </div>
+        <button onclick="orderViaWA('Halo Safa!')" class="bg-white text-black px-8 py-3 rounded-full text-[10px] uppercase tracking-widest font-bold hover:bg-safa-gold transition duration-500 shadow-2xl">
+            Pesan Sekarang
+        </button>
+    </nav>
+
+    <!-- Hero Section dengan Video Full-Screen -->
+    <section class="relative h-screen flex items-center justify-center overflow-hidden">
+        <div class="video-container absolute inset-0 z-0">
+            <!-- Video Latar Belakang Sinematik -->
+            <video autoplay muted loop playsinline class="opacity-60 grayscale-[0.3]">
+                <source src="https://assets.mixkit.co/videos/preview/mixkit-slow-motion-of-steaming-coffee-poured-into-a-cup-23211-large.mp4" type="video/mp4">
+            </video>
+            <div class="absolute inset-0 bg-gradient-to-b from-safa-dark/60 via-transparent to-safa-dark"></div>
+        </div>
+
+        <div class="relative z-10 text-center px-4">
+            <h1 class="hero-title font-serif text-[18vw] md:text-[14vw] font-black uppercase mb-6 opacity-0 animate-fade-in">
+                Safa <br> <span class="italic text-safa-gold">coffe</span>
+            </h1>
+            <p class="text-sm md:text-lg tracking-[0.5em] uppercase font-light opacity-0 animate-fade-in" style="animation-delay: 0.5s;">
+                Kemurnian dalam Setiap Sesapan
+            </p>
+        </div>
+
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-4">
+            <span class="text-[9px] uppercase tracking-[0.8em] text-white/50">Gulir Eksplorasi</span>
+            <div class="w-[1px] h-16 bg-gradient-to-b from-safa-gold to-transparent"></div>
+        </div>
+    </section>
+
+    <!-- Pengalaman Barista AI -->
+    <section id="ai-experience" class="py-40 px-6 bg-[#0c0c0c] relative">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            <div class="relative group">
+                <div class="aspect-[4/5] overflow-hidden rounded-sm">
+                    <img src="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover grayscale transition duration-1000 group-hover:grayscale-0" alt="Suasana Kedai Safa">
+                </div>
+                <div class="absolute -bottom-10 -right-10 bg-safa-gold p-12 hidden lg:block shadow-2xl">
+                    <p class="font-serif text-black text-3xl italic font-bold">Arsitek <br> Rasa.</p>
+                </div>
+            </div>
+
+            <div class="space-y-12">
+                <div>
+                    <h2 class="font-serif text-6xl md:text-8xl mb-8 leading-none italic">Barista <span class="text-safa-gold not-italic">AI</span></h2>
+                    <p class="text-gray-400 text-lg font-light leading-relaxed max-w-md">
+                        Sampaikan suasana jiwamu hari ini, dan biarkan kecerdasan buatan kami meracik rekomendasi rasa yang paling personal untukmu.
+                    </p>
+                </div>
+
+                <div class="space-y-6">
+                    <textarea id="moodInput" rows="2" class="w-full bg-transparent border-b border-white/20 py-4 text-3xl focus:border-safa-gold outline-none transition font-serif italic text-safa-gold" placeholder="Apa yang sedang kau rasa?"></textarea>
+                    
+                    <button onclick="askAIBarista()" id="aiBtn" class="flex items-center gap-6 group">
+                        <span class="text-xs uppercase tracking-[0.4em] font-bold">Tanyakan Barista</span>
+                        <div class="w-12 h-12 rounded-full border border-safa-gold flex items-center justify-center group-hover:bg-safa-gold transition-all">
+                            <span class="text-white group-hover:text-black">→</span>
+                        </div>
+                    </button>
+
+                    <div id="aiResponse" class="hidden mt-10 p-10 bg-safa-clay border-l-4 border-safa-gold animate-slide-in">
+                        <p id="aiMessage" class="text-xl italic font-serif text-gray-300 mb-8"></p>
+                        <div class="flex justify-between items-end border-t border-white/10 pt-6">
+                            <div>
+                                <span class="text-[9px] uppercase tracking-widest text-safa-gold block mb-1">Rekomendasi Menu</span>
+                                <h4 id="aiMenu" class="text-2xl font-serif"></h4>
+                            </div>
+                            <button id="orderAIBtn" class="text-[10px] uppercase tracking-widest border border-white/20 px-6 py-2 hover:bg-white hover:text-black transition">Pesan</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Menu Fokus Visual -->
+    <section id="menu" class="py-40 bg-safa-dark">
+        <div class="px-6 mb-24 max-w-7xl mx-auto text-center md:text-left">
+            <h2 class="font-serif text-[10vw] md:text-[8vw] uppercase leading-none mb-4 text-stroke">Koleksi Pilihan</h2>
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end gap-4">
+                <p class="text-safa-gold text-xs tracking-[1em] uppercase">Signature Collections</p>
+                <p class="text-gray-500 max-w-[300px] text-[10px] uppercase tracking-widest text-right hidden md:block">Biji kopi pilihan. Gula aren organik. Ekstraksi sempurna dalam setiap tetesan.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
+            <!-- Produk 1 -->
+            <div class="menu-card relative h-[600px] overflow-hidden group cursor-pointer" onclick="orderViaWA('Safa Signature Coffee')">
+                <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=800" class="menu-reveal absolute inset-0 w-full h-full object-cover opacity-60" alt="Safa Signature">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-12 left-12 right-12 flex justify-between items-end">
+                    <div>
+                        <span class="text-safa-gold text-[9px] uppercase tracking-[0.4em] mb-2 block">Kopi Dingin</span>
+                        <h3 class="font-serif text-4xl italic mb-2">Safa Signature</h3>
+                        <p class="text-gray-400 text-[10px] uppercase tracking-widest">Aren Organik & Susu Lembut</p>
+                    </div>
+                    <span class="font-serif text-2xl text-safa-gold">25rb</span>
+                </div>
+            </div>
+
+            <!-- Produk 2 -->
+            <div class="menu-card relative h-[600px] overflow-hidden group cursor-pointer border-x border-white/5" onclick="orderViaWA('Midnight Cold Brew')">
+                <img src="https://images.unsplash.com/photo-1517701604599-bb29b565090c?auto=format&fit=crop&q=80&w=800" class="menu-reveal absolute inset-0 w-full h-full object-cover opacity-60" alt="Midnight Cold Brew">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-12 left-12 right-12 flex justify-between items-end">
+                    <div>
+                        <span class="text-safa-gold text-[9px] uppercase tracking-[0.4em] mb-2 block">Kuat & Murni</span>
+                        <h3 class="font-serif text-4xl italic mb-2">Midnight Brew</h3>
+                        <p class="text-gray-400 text-[10px] uppercase tracking-widest">Ekstraksi Dingin 12 Jam</p>
+                    </div>
+                    <span class="font-serif text-2xl text-safa-gold">30rb</span>
+                </div>
+            </div>
+
+            <!-- Produk 3 -->
+            <div class="menu-card relative h-[600px] overflow-hidden group cursor-pointer" onclick="orderViaWA('Velvet Hot Latte')">
+                <img src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&q=80&w=800" class="menu-reveal absolute inset-0 w-full h-full object-cover opacity-60" alt="Velvet Latte">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-12 left-12 right-12 flex justify-between items-end">
+                    <div>
+                        <span class="text-safa-gold text-[9px] uppercase tracking-[0.4em] mb-2 block">Hangat & Nyaman</span>
+                        <h3 class="font-serif text-4xl italic mb-2">Velvet Latte</h3>
+                        <p class="text-gray-400 text-[10px] uppercase tracking-widest">Micro-foam & Espresso Premium</p>
+                    </div>
+                    <span class="font-serif text-2xl text-safa-gold">28rb</span>
+                </div>
+            </div>
+
+            <!-- Produk 4 -->
+            <div class="menu-card relative h-[600px] overflow-hidden group cursor-pointer" onclick="orderViaWA('Emerald Matcha')">
+                <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&q=80&w=800" class="menu-reveal absolute inset-0 w-full h-full object-cover opacity-60" alt="Emerald Matcha">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-12 left-12 right-12 flex justify-between items-end">
+                    <div>
+                        <span class="text-safa-gold text-[9px] uppercase tracking-[0.4em] mb-2 block">Kelas Seremonial</span>
+                        <h3 class="font-serif text-4xl italic mb-2">Emerald Zen</h3>
+                        <p class="text-gray-400 text-[10px] uppercase tracking-widest">Matcha Murni & Madu Hutan</p>
+                    </div>
+                    <span class="font-serif text-2xl text-safa-gold">35rb</span>
+                </div>
+            </div>
+
+            <!-- Produk 5 -->
+            <div class="menu-card relative h-[600px] overflow-hidden group cursor-pointer border-x border-white/5" onclick="orderViaWA('Noir Americano')">
+                <img src="https://images.unsplash.com/photo-1551030173-122aabc4489c?auto=format&fit=crop&q=80&w=800" class="menu-reveal absolute inset-0 w-full h-full object-cover opacity-60" alt="Noir Americano">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-12 left-12 right-12 flex justify-between items-end">
+                    <div>
+                        <span class="text-safa-gold text-[9px] uppercase tracking-[0.4em] mb-2 block">Esensi Klasik</span>
+                        <h3 class="font-serif text-4xl italic mb-2">Noir Americano</h3>
+                        <p class="text-gray-400 text-[10px] uppercase tracking-widest">Biji Arabica Single Origin</p>
+                    </div>
+                    <span class="font-serif text-2xl text-safa-gold">22rb</span>
+                </div>
+            </div>
+
+            <!-- Produk 6 -->
+            <div class="menu-card relative h-[600px] overflow-hidden group cursor-pointer" onclick="orderViaWA('Safa Gold Toast')">
+                <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&q=80&w=800" class="menu-reveal absolute inset-0 w-full h-full object-cover opacity-60" alt="Roti Bakar Safa">
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent"></div>
+                <div class="absolute bottom-12 left-12 right-12 flex justify-between items-end">
+                    <div>
+                        <span class="text-safa-gold text-[9px] uppercase tracking-[0.4em] mb-2 block">Kudapan Artisan</span>
+                        <h3 class="font-serif text-4xl italic mb-2">Safa Gold Toast</h3>
+                        <p class="text-gray-500 text-[10px] uppercase tracking-widest">Aren Karamel & Mentega Gurih</p>
+                    </div>
+                    <span class="font-serif text-2xl text-safa-gold">18rb</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Puitis -->
+    <footer class="py-32 px-6 border-t border-white/5 bg-safa-dark text-center">
+        <div class="max-w-7xl mx-auto flex flex-col items-center">
+            <h2 class="font-serif text-6xl mb-12 italic text-safa-gold">Safa coffe</h2>
+            <div class="flex gap-12 text-[10px] uppercase tracking-[0.5em] text-gray-500 mb-20">
+                <a href="https://www.instagram.com/sxnndyz?igsh=enltYWNueGVrZ2I5" target="_blank" class="hover:text-white transition">Instagram @sxnndyz</a>
+                <a href="https://x.com/sfnindya" target="_blank" class="hover:text-white transition">Twitter sfnindya</a>
+                <a href="https://youtube.com/@safaanindya-dw3vl?si=P0-lM-Z2jotY8OQJ" target="_blank" class="hover:text-white transition">Youtube  Safaanindya</a>
+            </div>
+            <p class="text-gray-600 text-[10px] uppercase tracking-[0.8em]">© 2026 Safa Coffeeshop Experience</p>
+        </div>
+    </footer>
+
+    <script>
+        // Transisi Navbar saat Scroll
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                nav.classList.add('bg-black/90', 'backdrop-blur-xl', 'py-6');
+                nav.classList.remove('py-10');
+            } else {
+                nav.classList.remove('bg-black/90', 'backdrop-blur-xl', 'py-6');
+                nav.classList.add('py-10');
+            }
+        });
+
+        // Integrasi Pemesanan WhatsApp
+        function orderViaWA(item) {
+            const phone = "6281234567890"; // Nomor tujuan
+            const msg = `Halo Safa Coffeeshop, saya ingin memesan: ${item}. Mohon dibantu.`;
+            window.open(`https://wa.me/${phone}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
+        // Logika Barista AI Premium
+        const apiKey = ""; // API Key disediakan sistem
+        async function askAIBarista() {
+            const mood = document.getElementById('moodInput').value.trim();
+            if(!mood) return;
+
+            const btn = document.getElementById('aiBtn');
+            const resContainer = document.getElementById('aiResponse');
+            
+            btn.style.opacity = '0.5';
+            btn.disabled = true;
+
+            const systemPrompt = `Kamu adalah Barista di kedai kopi elit "Safa". 
+            Bahasamu puitis, elegan, dan menenangkan dalam Bahasa Indonesia. 
+            Berikan rekomendasi menu: "Safa Signature", "Midnight Brew", "Velvet Latte", "Emerald Zen", "Noir Americano", atau "Safa Gold Toast". 
+            Berikan response dalam format JSON: {"pesan": "narasi puitis pendek dalam Bahasa Indonesia", "menu": "Nama Menu"}`;
+
+            try {
+                const response = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`, {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        contents: [{parts: [{text: mood}]}],
+                        systemInstruction: {parts: [{text: systemPrompt}]},
+                        generationConfig: {responseMimeType: "application/json"}
+                    })
+                });
+
+                const data = await response.json();
+                const result = JSON.parse(data.candidates[0].content.parts[0].text);
+
+                document.getElementById('aiMessage').innerText = `"${result.pesan}"`;
+                document.getElementById('aiMenu').innerText = result.menu;
+                document.getElementById('orderAIBtn').onclick = () => orderViaWA(result.menu);
+
+                resContainer.classList.remove('hidden');
+                btn.style.opacity = '1';
+                btn.disabled = false;
+            } catch (err) {
+                console.error("Gagal mendapatkan rekomendasi AI", err);
+                btn.style.opacity = '1';
+                btn.disabled = false;
+            }
+        }
+    </script>
+</body>
+</html>
